@@ -1,0 +1,650 @@
+{
+  "ModelName": "StadiumConcessionsExpress",
+  "ModelMetadata": {
+    "Author": "Builder",
+    "DateCreated": "Aug 07, 2026, 12:00 AM",
+    "DateLastModified": "Aug 07, 2026, 12:00 AM",
+    "Description": "Single-table design for the Stadium Concessions Express DynamoDB challenge: fans, orders, concession stands, section-to-stand routing, and per-stand inventory.",
+    "AWSService": "Amazon DynamoDB",
+    "Version": "3.0"
+  },
+  "DataModel": [
+    {
+      "TableName": "Concessions",
+      "KeyAttributes": {
+        "PartitionKey": {
+          "AttributeName": "PK",
+          "AttributeType": "S"
+        },
+        "SortKey": {
+          "AttributeName": "SK",
+          "AttributeType": "S"
+        }
+      },
+      "NonKeyAttributes": [
+        {
+          "AttributeName": "GSI1PK",
+          "AttributeType": "S"
+        },
+        {
+          "AttributeName": "GSI1SK",
+          "AttributeType": "S"
+        },
+        {
+          "AttributeName": "GSI2PK",
+          "AttributeType": "S"
+        },
+        {
+          "AttributeName": "GSI2SK",
+          "AttributeType": "S"
+        },
+        {
+          "AttributeName": "GSI3PK",
+          "AttributeType": "S"
+        },
+        {
+          "AttributeName": "GSI3SK",
+          "AttributeType": "S"
+        },
+        {
+          "AttributeName": "entityType",
+          "AttributeType": "S"
+        },
+        {
+          "AttributeName": "fanId",
+          "AttributeType": "S"
+        },
+        {
+          "AttributeName": "fanName",
+          "AttributeType": "S"
+        },
+        {
+          "AttributeName": "seatSection",
+          "AttributeType": "S"
+        },
+        {
+          "AttributeName": "seatRow",
+          "AttributeType": "S"
+        },
+        {
+          "AttributeName": "isVip",
+          "AttributeType": "BOOL"
+        },
+        {
+          "AttributeName": "standId",
+          "AttributeType": "S"
+        },
+        {
+          "AttributeName": "standName",
+          "AttributeType": "S"
+        },
+        {
+          "AttributeName": "sectionId",
+          "AttributeType": "S"
+        },
+        {
+          "AttributeName": "rank",
+          "AttributeType": "N"
+        },
+        {
+          "AttributeName": "items",
+          "AttributeType": "S"
+        },
+        {
+          "AttributeName": "status",
+          "AttributeType": "S"
+        },
+        {
+          "AttributeName": "orderTimestamp",
+          "AttributeType": "N"
+        },
+        {
+          "AttributeName": "sku",
+          "AttributeType": "S"
+        },
+        {
+          "AttributeName": "stockCount",
+          "AttributeType": "N"
+        }
+      ],
+      "GlobalSecondaryIndexes": [
+        {
+          "IndexName": "GSI1-StandPendingQueue",
+          "KeyAttributes": {
+            "PartitionKey": {
+              "AttributeName": "GSI1PK",
+              "AttributeType": "S"
+            },
+            "SortKey": {
+              "AttributeName": "GSI1SK",
+              "AttributeType": "S"
+            }
+          },
+          "Projection": {
+            "ProjectionType": "INCLUDE",
+            "NonKeyAttributes": [
+              "fanId",
+              "seatSection",
+              "seatRow",
+              "items",
+              "status",
+              "orderTimestamp",
+              "isVip"
+            ]
+          }
+        },
+        {
+          "IndexName": "GSI2-VenueWidePendingShard",
+          "KeyAttributes": {
+            "PartitionKey": {
+              "AttributeName": "GSI2PK",
+              "AttributeType": "S"
+            },
+            "SortKey": {
+              "AttributeName": "GSI2SK",
+              "AttributeType": "S"
+            }
+          },
+          "Projection": {
+            "ProjectionType": "INCLUDE",
+            "NonKeyAttributes": [
+              "standId",
+              "orderTimestamp",
+              "status"
+            ]
+          }
+        },
+        {
+          "IndexName": "GSI3-SectionToStandRouting",
+          "KeyAttributes": {
+            "PartitionKey": {
+              "AttributeName": "GSI3PK",
+              "AttributeType": "S"
+            },
+            "SortKey": {
+              "AttributeName": "GSI3SK",
+              "AttributeType": "S"
+            }
+          },
+          "Projection": {
+            "ProjectionType": "INCLUDE",
+            "NonKeyAttributes": [
+              "standId",
+              "standName",
+              "rank"
+            ]
+          }
+        }
+      ],
+      "TableData": [
+        {
+          "PK": {
+            "S": "FAN#48213"
+          },
+          "SK": {
+            "S": "PROFILE"
+          },
+          "entityType": {
+            "S": "FAN"
+          },
+          "fanId": {
+            "S": "FAN#48213"
+          },
+          "fanName": {
+            "S": "Priya Menon"
+          },
+          "seatSection": {
+            "S": "112"
+          },
+          "seatRow": {
+            "S": "14"
+          },
+          "isVip": {
+            "BOOL": false
+          }
+        },
+        {
+          "PK": {
+            "S": "FAN#48214"
+          },
+          "SK": {
+            "S": "PROFILE"
+          },
+          "entityType": {
+            "S": "FAN"
+          },
+          "fanId": {
+            "S": "FAN#48214"
+          },
+          "fanName": {
+            "S": "Arjun Rao"
+          },
+          "seatSection": {
+            "S": "112"
+          },
+          "seatRow": {
+            "S": "3"
+          },
+          "isVip": {
+            "BOOL": true
+          }
+        },
+        {
+          "PK": {
+            "S": "FAN#48215"
+          },
+          "SK": {
+            "S": "PROFILE"
+          },
+          "entityType": {
+            "S": "FAN"
+          },
+          "fanId": {
+            "S": "FAN#48215"
+          },
+          "fanName": {
+            "S": "Meera Nair"
+          },
+          "seatSection": {
+            "S": "220"
+          },
+          "seatRow": {
+            "S": "8"
+          },
+          "isVip": {
+            "BOOL": false
+          }
+        },
+        {
+          "PK": {
+            "S": "STAND#12"
+          },
+          "SK": {
+            "S": "PROFILE"
+          },
+          "entityType": {
+            "S": "STAND"
+          },
+          "standId": {
+            "S": "STAND#12"
+          },
+          "standName": {
+            "S": "Nacho Hut - Section 110-115"
+          }
+        },
+        {
+          "PK": {
+            "S": "STAND#13"
+          },
+          "SK": {
+            "S": "PROFILE"
+          },
+          "entityType": {
+            "S": "STAND"
+          },
+          "standId": {
+            "S": "STAND#13"
+          },
+          "standName": {
+            "S": "Grill Station - Section 108-113"
+          }
+        },
+        {
+          "PK": {
+            "S": "STAND#21"
+          },
+          "SK": {
+            "S": "PROFILE"
+          },
+          "entityType": {
+            "S": "STAND"
+          },
+          "standId": {
+            "S": "STAND#21"
+          },
+          "standName": {
+            "S": "Snack Bar - Section 218-224"
+          }
+        },
+        {
+          "PK": {
+            "S": "STAND#12"
+          },
+          "SK": {
+            "S": "SECTION#112#01"
+          },
+          "entityType": {
+            "S": "ROUTING"
+          },
+          "GSI3PK": {
+            "S": "SECTION#112"
+          },
+          "GSI3SK": {
+            "S": "PRIORITY#01"
+          },
+          "standId": {
+            "S": "STAND#12"
+          },
+          "standName": {
+            "S": "Nacho Hut - Section 110-115"
+          },
+          "sectionId": {
+            "S": "112"
+          },
+          "rank": {
+            "N": "1"
+          }
+        },
+        {
+          "PK": {
+            "S": "STAND#13"
+          },
+          "SK": {
+            "S": "SECTION#112#02"
+          },
+          "entityType": {
+            "S": "ROUTING"
+          },
+          "GSI3PK": {
+            "S": "SECTION#112"
+          },
+          "GSI3SK": {
+            "S": "PRIORITY#02"
+          },
+          "standId": {
+            "S": "STAND#13"
+          },
+          "standName": {
+            "S": "Grill Station - Section 108-113"
+          },
+          "sectionId": {
+            "S": "112"
+          },
+          "rank": {
+            "N": "2"
+          }
+        },
+        {
+          "PK": {
+            "S": "STAND#21"
+          },
+          "SK": {
+            "S": "SECTION#220#01"
+          },
+          "entityType": {
+            "S": "ROUTING"
+          },
+          "GSI3PK": {
+            "S": "SECTION#220"
+          },
+          "GSI3SK": {
+            "S": "PRIORITY#01"
+          },
+          "standId": {
+            "S": "STAND#21"
+          },
+          "standName": {
+            "S": "Snack Bar - Section 218-224"
+          },
+          "sectionId": {
+            "S": "220"
+          },
+          "rank": {
+            "N": "1"
+          }
+        },
+        {
+          "PK": {
+            "S": "STAND#12"
+          },
+          "SK": {
+            "S": "ITEM#NACHOS"
+          },
+          "entityType": {
+            "S": "INVENTORY"
+          },
+          "standId": {
+            "S": "STAND#12"
+          },
+          "sku": {
+            "S": "NACHOS"
+          },
+          "stockCount": {
+            "N": "42"
+          }
+        },
+        {
+          "PK": {
+            "S": "STAND#12"
+          },
+          "SK": {
+            "S": "ITEM#PRETZEL"
+          },
+          "entityType": {
+            "S": "INVENTORY"
+          },
+          "standId": {
+            "S": "STAND#12"
+          },
+          "sku": {
+            "S": "PRETZEL"
+          },
+          "stockCount": {
+            "N": "0"
+          }
+        },
+        {
+          "PK": {
+            "S": "STAND#13"
+          },
+          "SK": {
+            "S": "ITEM#PRETZEL"
+          },
+          "entityType": {
+            "S": "INVENTORY"
+          },
+          "standId": {
+            "S": "STAND#13"
+          },
+          "sku": {
+            "S": "PRETZEL"
+          },
+          "stockCount": {
+            "N": "18"
+          }
+        },
+        {
+          "PK": {
+            "S": "ORDER#01J9X7ZK3QRS000001"
+          },
+          "SK": {
+            "S": "METADATA"
+          },
+          "entityType": {
+            "S": "ORDER"
+          },
+          "fanId": {
+            "S": "FAN#48213"
+          },
+          "standId": {
+            "S": "STAND#12"
+          },
+          "seatSection": {
+            "S": "112"
+          },
+          "seatRow": {
+            "S": "14"
+          },
+          "items": {
+            "S": "[{\"sku\":\"NACHOS\",\"qty\":2}]"
+          },
+          "status": {
+            "S": "PENDING"
+          },
+          "isVip": {
+            "BOOL": false
+          },
+          "orderTimestamp": {
+            "N": "1754563200123"
+          },
+          "GSI1PK": {
+            "S": "STAND#12#STATUS#PENDING"
+          },
+          "GSI1SK": {
+            "S": "1#1754563200123"
+          },
+          "GSI2PK": {
+            "S": "STATUS#PENDING#3"
+          },
+          "GSI2SK": {
+            "S": "1754563200123"
+          }
+        },
+        {
+          "PK": {
+            "S": "ORDER#01J9X7ZK3QRS000002"
+          },
+          "SK": {
+            "S": "METADATA"
+          },
+          "entityType": {
+            "S": "ORDER"
+          },
+          "fanId": {
+            "S": "FAN#48214"
+          },
+          "standId": {
+            "S": "STAND#12"
+          },
+          "seatSection": {
+            "S": "112"
+          },
+          "seatRow": {
+            "S": "3"
+          },
+          "items": {
+            "S": "[{\"sku\":\"NACHOS\",\"qty\":1}]"
+          },
+          "status": {
+            "S": "PENDING"
+          },
+          "isVip": {
+            "BOOL": true
+          },
+          "orderTimestamp": {
+            "N": "1754563210456"
+          },
+          "GSI1PK": {
+            "S": "STAND#12#STATUS#PENDING"
+          },
+          "GSI1SK": {
+            "S": "0#1754563210456"
+          },
+          "GSI2PK": {
+            "S": "STATUS#PENDING#7"
+          },
+          "GSI2SK": {
+            "S": "1754563210456"
+          }
+        },
+        {
+          "PK": {
+            "S": "ORDER#01J9X7ZK3QRS000003"
+          },
+          "SK": {
+            "S": "METADATA"
+          },
+          "entityType": {
+            "S": "ORDER"
+          },
+          "fanId": {
+            "S": "FAN#48215"
+          },
+          "standId": {
+            "S": "STAND#21"
+          },
+          "seatSection": {
+            "S": "220"
+          },
+          "seatRow": {
+            "S": "8"
+          },
+          "items": {
+            "S": "[{\"sku\":\"PRETZEL\",\"qty\":3}]"
+          },
+          "status": {
+            "S": "IN_PROGRESS"
+          },
+          "isVip": {
+            "BOOL": false
+          },
+          "orderTimestamp": {
+            "N": "1754563180000"
+          },
+          "GSI1PK": {
+            "S": "STAND#21#STATUS#IN_PROGRESS"
+          },
+          "GSI1SK": {
+            "S": "1#1754563180000"
+          },
+          "GSI2PK": {
+            "S": "STATUS#IN_PROGRESS#5"
+          },
+          "GSI2SK": {
+            "S": "1754563180000"
+          }
+        },
+        {
+          "PK": {
+            "S": "ORDER#01J9X7ZK3QRS000004"
+          },
+          "SK": {
+            "S": "METADATA"
+          },
+          "entityType": {
+            "S": "ORDER"
+          },
+          "fanId": {
+            "S": "FAN#48213"
+          },
+          "standId": {
+            "S": "STAND#13"
+          },
+          "seatSection": {
+            "S": "112"
+          },
+          "seatRow": {
+            "S": "14"
+          },
+          "items": {
+            "S": "[{\"sku\":\"PRETZEL\",\"qty\":1}]"
+          },
+          "status": {
+            "S": "FULFILLED"
+          },
+          "isVip": {
+            "BOOL": false
+          },
+          "orderTimestamp": {
+            "N": "1754563100000"
+          },
+          "GSI1PK": {
+            "S": "STAND#13#STATUS#FULFILLED"
+          },
+          "GSI1SK": {
+            "S": "1#1754563100000"
+          },
+          "GSI2PK": {
+            "S": "STATUS#FULFILLED#2"
+          },
+          "GSI2SK": {
+            "S": "1754563100000"
+          }
+        }
+      ],
+      "DataAccess": {
+        "MySql": {}
+      }
+    }
+  ]
+}
